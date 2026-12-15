@@ -13,7 +13,8 @@
       "Geschlossene Fahrerkabine",
       "Robustes Fahrwerk"
     ],
-    "label": "Kraftvoll anpacken"
+    "label": "Kraftvoll anpacken",
+    "price": "32.900 €"
   },
   {
     "id": "kompaktbagger",
@@ -29,7 +30,8 @@
       "Kettenlaufwerk",
       "Vielseitiger Grabarm"
     ],
-    "label": "Präzise arbeiten"
+    "label": "Präzise arbeiten",
+    "price": "18.500 €"
   },
   {
     "id": "traktor",
@@ -45,7 +47,8 @@
       "Groß dimensionierte Bereifung",
       "Vielseitige Einsatzbereiche"
     ],
-    "label": "Vielseitig einsetzen"
+    "label": "Vielseitig einsetzen",
+    "price": "24.900 €"
   },
   {
     "id": "aufsitzmaeher",
@@ -61,7 +64,8 @@
       "Breites Mähdeck",
       "Kompakte Abmessungen"
     ],
-    "label": "Flächen meistern"
+    "label": "Flächen meistern",
+    "price": "2.490 €"
   },
   {
     "id": "silobehaelter",
@@ -77,7 +81,8 @@
       "Konischer Behälter",
       "Auslass an der Unterseite"
     ],
-    "label": "Durchdacht lagern"
+    "label": "Durchdacht lagern",
+    "price": "4.200 €"
   },
   {
     "id": "strohmuehle",
@@ -93,6 +98,7 @@
       "Auswurfkanal",
       "Fahrbares Gestell"
     ],
-    "label": "Effizient aufbereiten"
+    "label": "Effizient aufbereiten",
+    "price": "1.890 €"
   }
 ]

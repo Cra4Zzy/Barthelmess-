@@ -21,8 +21,12 @@ Lokal: `python -m http.server 8000` im Repository starten und `http://localhost:
 Prüfungen: `node --check assets/app.js`, `node check-functions.cjs` und `python check.py`.
 
 ## Stand des Entwurfs
-Die Maschinen sind ausdrücklich Beispielangebote; Bilder sind KI-generierte Motive, keine Aufnahmen tatsächlicher Bestandsmaschinen. Der Katalog enthält weiterhin Preise auf Anfrage. Das Kontaktformular sendet keine Nachrichten, sondern bietet eine lokale Textdatei zum Download an. Onlinekauf und Zahlung sind nicht eingerichtet. Vor dem öffentlichen Kundenstart müssen echte Angebote, Preise, Bilder und Kontaktangaben eingesetzt, der Formularversand angebunden und die rechtlichen Texte vervollständigt werden.
+Die Maschinen sind ausdrücklich Beispielangebote; Bilder sind KI-generierte Motive, keine Aufnahmen tatsächlicher Bestandsmaschinen. Die Beispielpreise werden in build.py gepflegt. Das Kontaktformular sendet keine Nachrichten, sondern bietet eine lokale Textdatei zum Download an. Onlinekauf und Zahlung sind nicht eingerichtet. Vor dem öffentlichen Kundenstart müssen echte Angebote, Preise, Bilder und Kontaktangaben eingesetzt, der Formularversand angebunden und die rechtlichen Texte vervollständigt werden.
 
-Der Entwurf verwendet `noindex,nofollow` und eine sperrende robots.txt. Es sind keine Analytics oder extern geladenen Schriften eingebaut. Eine visuelle Browserprüfung war in der Erstellungsumgebung nicht verfügbar.
+Der Entwurf verwendet `noindex,nofollow` und eine sperrende robots.txt. Es sind keine Analytics oder extern geladenen Schriften eingebaut. 
 
 Der vorherige Repository-Stand wurde vor der Übernahme im Branch `backup/vor-barthelmess-2026-10-14` gesichert.
+
+## Ankauf und Extras
+Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. Sie ist im öffentlichen Menü nicht verlinkt. Vor dem Kundenstart das Verzeichnis extras vom öffentlichen Upload ausnehmen.
+Nur HTML und assets ausliefern. server/ankauf.py ist eine optionale WSGI-Anwendung für POST /api/ankauf mit Pillow, HTTPS, Anfragelimit und 16 MB Request-Limit. SMTP_HOST, SMTP_USER, SMTP_PASSWORD und SMTP_FROM serverseitig setzen (SSL Port 465), Empfängeradresse bestätigen. Nach Einrichtung Datenschutzhinweise und Vorschautexte anpassen, data-send="enabled" am Formular in extensions.py setzen und neu bauen. Mailzustellung vor Veröffentlichung testen. Der Kontaktbereich bleibt eine lokale Anfragevorschau.
