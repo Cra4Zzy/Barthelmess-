@@ -28,5 +28,5 @@ Der Entwurf verwendet `noindex,nofollow` und eine sperrende robots.txt. Es sind 
 Der vorherige Repository-Stand wurde vor der Übernahme im Branch `backup/vor-barthelmess-2026-10-14` gesichert.
 
 ## Ankauf und Extras
-Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. Sie ist im öffentlichen Menü nicht verlinkt. Vor dem Kundenstart das Verzeichnis extras vom öffentlichen Upload ausnehmen.
+Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. In der Vorschau ist sie auf jeder Seite über die obere Leiste und die Fußzeile erreichbar. Vor dem Kundenstart die Vorschauleiste und den Extras-Link in build.py entfernen, neu bauen und das Verzeichnis extras vom öffentlichen Upload ausnehmen.
 Nur HTML und assets ausliefern. server/ankauf.py ist eine optionale WSGI-Anwendung für POST /api/ankauf mit Pillow, HTTPS, Anfragelimit und 16 MB Request-Limit. SMTP_HOST, SMTP_USER, SMTP_PASSWORD und SMTP_FROM serverseitig setzen (SSL Port 465), Empfängeradresse bestätigen. Nach Einrichtung Datenschutzhinweise und Vorschautexte anpassen, data-send="enabled" am Formular in extensions.py setzen und neu bauen. Mailzustellung vor Veröffentlichung testen. Der Kontaktbereich bleibt eine lokale Anfragevorschau.
