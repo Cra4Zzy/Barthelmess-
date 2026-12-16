@@ -2,7 +2,7 @@ purchase = """
 <section class="wrap dealer">
 <div>
 <p class="eyebrow">ANKAUF / FEUCHTWANGEN</p>
-<h1>MASCHINE<br><em>ANBIETEN.</em></h1>
+<h1>Maschine anbieten</h1>
 <p>Sie verkaufen eine gebrauchte Maschine? Schicken Sie Michael Barthelmeß eine kurze Beschreibung mit Baujahr, Zustand, Standort und Preisvorstellung.</p>
 <img src="/assets/straw.webp" alt="Strohmühle als Beispiel für den Ankauf">
 <p class="subtle">Fototipp · Gesamtansicht, Typenschild und eine Nahaufnahme von Zubehör oder Gebrauchsspuren.</p>
@@ -24,7 +24,7 @@ purchase = """
 extras = """
 <section class="wrap dealer">
 <div><p class="eyebrow">KAISER WEBDESIGN / OPTIONALE EXTRAS</p>
-<h1>HÄNDLER<br><em>PAKET.</em></h1>
+<h1>Händlerpaket</h1>
 <h2>299 € statt 348 €</h2>
 <p>Sie sparen 49 € bei gemeinsamer Buchung. Die folgenden Erweiterungen können Sie auch später ergänzen. Der Ankauf mit Bildupload ist bereits im Websitepreis enthalten.</p>
 <p class="subtle">Die Beispiele auf dieser Seite speichern oder versenden keine Daten.</p>

@@ -2,7 +2,7 @@
   {
     "id": "radlader",
     "name": "Radlader",
-    "sub": "Wenn aus viel Arbeit Fortschritt wird.",
+    "sub": "Für Erdarbeiten und den Materialumschlag.",
     "cat": "Bau",
     "image": "hero",
     "type": "Radlader",
@@ -19,7 +19,7 @@
   {
     "id": "kompaktbagger",
     "name": "Kompaktbagger",
-    "sub": "Große Möglichkeiten. Kompakte Abmessungen.",
+    "sub": "Für Erdarbeiten auf engem Raum.",
     "cat": "Bau",
     "image": "excavator",
     "type": "Kettenbagger",
@@ -36,7 +36,7 @@
   {
     "id": "traktor",
     "name": "Agrartraktor",
-    "sub": "Bereit für die Aufgaben auf Ihrem Hof.",
+    "sub": "Für Feldarbeit und Transport.",
     "cat": "Agrar",
     "image": "tractor",
     "type": "Traktor",
@@ -53,7 +53,7 @@
   {
     "id": "aufsitzmaeher",
     "name": "Aufsitzmäher",
-    "sub": "Gepflegte Flächen. Entspannt gemacht.",
+    "sub": "Zum Mähen größerer Rasenflächen.",
     "cat": "Garten",
     "image": "garden",
     "type": "Aufsitzmäher",
@@ -70,7 +70,7 @@
   {
     "id": "silobehaelter",
     "name": "Mobiler Silobehälter",
-    "sub": "Lagerung dort, wo sie gebraucht wird.",
+    "sub": "Zur mobilen Lagerung von Schüttgut.",
     "cat": "Agrar",
     "image": "silo",
     "type": "Lagersilo",
@@ -87,7 +87,7 @@
   {
     "id": "strohmuehle",
     "name": "Strohmühle",
-    "sub": "Praktische Technik für den Hofalltag.",
+    "sub": "Zum Zerkleinern von Stroh.",
     "cat": "Agrar",
     "image": "straw",
     "type": "Strohverarbeitung",

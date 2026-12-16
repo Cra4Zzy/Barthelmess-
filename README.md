@@ -30,3 +30,6 @@ Der vorherige Repository-Stand wurde vor der Übernahme im Branch `backup/vor-ba
 ## Ankauf und Extras
 Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. In der Vorschau ist sie auf jeder Seite über die obere Leiste und die Fußzeile erreichbar. Vor dem Kundenstart die Vorschauleiste und den Extras-Link in build.py entfernen, neu bauen und das Verzeichnis extras vom öffentlichen Upload ausnehmen.
 Nur HTML und assets ausliefern. server/ankauf.py ist eine optionale WSGI-Anwendung für POST /api/ankauf mit Pillow, HTTPS, Anfragelimit und 16 MB Request-Limit. SMTP_HOST, SMTP_USER, SMTP_PASSWORD und SMTP_FROM serverseitig setzen (SSL Port 465), Empfängeradresse bestätigen. Nach Einrichtung Datenschutzhinweise und Vorschautexte anpassen, data-send="enabled" am Formular in extensions.py setzen und neu bauen. Mailzustellung vor Veröffentlichung testen. Der Kontaktbereich bleibt eine lokale Anfragevorschau.
+
+## Reichenbach – Gestaltung
+assets/hof.css und assets/hof.js ergänzen das bestehende Layout. Bereichswechsel per Klick oder Wischgeste, gefilterte Kataloglinks und Scrolleffekt. Die Überschriften nutzen eine lokale Newsreader-Instanz (opsz 36, wght 480, Latin-Subset, Lizenz in assets/Newsreader-OFL.txt). Für neue Bilder das große Querformat im Kopfbereich und den separaten mobilen Ausschnitt prüfen.
