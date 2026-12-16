@@ -146,3 +146,17 @@ h2{font-size:clamp(2.5rem,4.4vw,4.8rem)}
 .intro-row>p{margin-top:12px}
 .detail-summary h1,.intro-row h1{font-size:min(10.7vw,3.8rem)}
 }
+/* Fotografien: Werkzeug und Fahrerhaus im sichtbaren Bereich halten. */
+@media(min-width:701px){
+ .frame{left:auto;width:80%;object-position:55% 60%;mask-image:linear-gradient(90deg,transparent,#000 29%)}
+ .frame:nth-child(2){object-position:60% 58%}
+ .frame:nth-child(3){object-position:49% 53%}
+ .frames:after{background:linear-gradient(90deg,#0b1915ed,#0c1814aa 35%,#0a161283 53%,transparent 73%),linear-gradient(0deg,#060d09de,transparent 34%)}
+}
+@media(max-width:700px){
+ .frame{height:min(75vw,402px);object-position:50% 62%}
+ .frame:nth-child(2){object-position:62% 55%}
+ .frames:after{background:linear-gradient(0deg,#10251d 0%,transparent 100%) 0 min(41vw,197px)/100% min(34vw,205px) no-repeat,linear-gradient(180deg,transparent min(75vw,402px),#10251d min(75vw,402px))}
+ .yard{background:#10251d}
+ .yard-intro{padding-top:min(66vw,340px)}
+}
