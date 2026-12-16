@@ -35,7 +35,7 @@ extras = """
 <label>Maschine<select id="choose"></select></label>
 <label>Preis in Euro<input id="amount" type="number" min="0" max="9999999"></label>
 <label>Status<select id="state"><option>Verfügbar</option><option>Reserviert</option><option>Verkauft</option></select></label>
-<img id="sample" alt="Beispielmaschine" src="/assets/hero.webp"><strong id="summary" aria-live="polite"></strong>
+<img id="sample" alt="Beispielmaschine" src="/assets/foto-bau.webp"><strong id="summary" aria-live="polite"></strong>
 <p class="eyebrow">02 / WHATSAPP-DIREKTANFRAGE · 49 €</p>
 <p>So würde die Nachricht zur oben ausgewählten Maschine aussehen.</p><blockquote id="message"></blockquote>
 <p class="eyebrow">SEPARAT / 99 € JE SPRACHE</p>

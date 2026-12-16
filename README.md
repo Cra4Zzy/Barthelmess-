@@ -7,7 +7,7 @@ Individuell gestalteter Website-Entwurf für Michael Barthelmeß, Reichenbach 7,
 - Sechs eigene Maschinendetailseiten sowie vorläufige Impressums- und Datenschutzhinweise.
 - Suche, Kategorien, Sortierung und lokale Merkliste.
 - Anfrageformular mit Maschinenübernahme, Validierung, Zusammenfassung und Textdownload.
-- Drei echte Symbolfotos für die Hero-Bereiche (siehe assets/Bildnachweise.txt), sechs KI-Katalogmotive und lokal eingebundene Schriften.
+- Drei echte Symbolfotos für die Hero-Bereiche (siehe assets/Bildnachweise.txt), vier Katalogfotos und zwei KI-Katalogmotive und lokal eingebundene Schriften.
 - Responsive Gestaltung, Animationen, mobile Navigation und Berücksichtigung reduzierter Bewegung.
 
 ## Direkt bereitstellen
@@ -21,7 +21,7 @@ Lokal: `python -m http.server 8000` im Repository starten und `http://localhost:
 Prüfungen: `node --check assets/app.js`, `node check-functions.cjs` und `python check.py`.
 
 ## Stand des Entwurfs
-Die Maschinen sind ausdrücklich Beispielangebote; Katalogbilder sind KI-generierte Motive, keine Aufnahmen tatsächlicher Bestandsmaschinen. Die Beispielpreise werden in build.py gepflegt. Das Kontaktformular sendet keine Nachrichten, sondern bietet eine lokale Textdatei zum Download an. Onlinekauf und Zahlung sind nicht eingerichtet. Vor dem öffentlichen Kundenstart müssen echte Angebote, Preise, Bilder und Kontaktangaben eingesetzt, der Formularversand angebunden und die rechtlichen Texte vervollständigt werden.
+Die Maschinen sind ausdrücklich Beispielangebote; Silo und Strohmühle sind KI-generierte Motive, keine Aufnahmen tatsächlicher Bestandsmaschinen. Die Beispielpreise werden in build.py gepflegt. Das Kontaktformular sendet keine Nachrichten, sondern bietet eine lokale Textdatei zum Download an. Onlinekauf und Zahlung sind nicht eingerichtet. Vor dem öffentlichen Kundenstart müssen echte Angebote, Preise, Bilder und Kontaktangaben eingesetzt, der Formularversand angebunden und die rechtlichen Texte vervollständigt werden.
 
 Der Entwurf verwendet `noindex,nofollow` und eine sperrende robots.txt. Es sind keine Analytics oder extern geladenen Schriften eingebaut. 
 
