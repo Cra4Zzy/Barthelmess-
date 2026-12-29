@@ -1,7 +1,6 @@
 (() => {
   const yard = document.querySelector('.yard');
   if (!yard) return;
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const frames = yard.querySelector('.frames');
   const pictures = [...frames.children];
   const buttons = [...yard.querySelectorAll('[data-sector]')];
@@ -10,7 +9,6 @@
   function show(index) {
     if (active === index) return;
     active = index;
-    frames.classList.add('changed');
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
       pictures[i].setAttribute('aria-hidden', String(i !== index));
@@ -20,7 +18,6 @@
     url.searchParams.set('kategorie', sector);
     link.href = url.href;
     link.textContent = label + ' ansehen';
-    if (motion.matches) link.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:420});
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
   let start;
@@ -35,20 +32,4 @@
     }
     start = null;
   }, {passive:true});
-  let waiting = false;
-  function drift() {
-    if (waiting) return;
-    waiting = true;
-    requestAnimationFrame(() => {
-      waiting = false;
-      const rect = yard.getBoundingClientRect();
-      if (rect.bottom < 0) return;
-      const offset = motion.matches && innerWidth>700 ? Math.max(0,-rect.top*.13) : 0;
-      frames.style.setProperty('--drift', offset+'px');
-    });
-  }
-  motion.addEventListener('change', drift);
-  window.addEventListener('scroll', drift, {passive:true});
-  window.addEventListener('resize', drift);
-  drift();
 })();

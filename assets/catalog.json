@@ -66,39 +66,5 @@
     ],
     "label": "Flächen meistern",
     "price": "2.490 €"
-  },
-  {
-    "id": "silobehaelter",
-    "name": "Mobiler Silobehälter",
-    "sub": "Zur mobilen Lagerung von Schüttgut.",
-    "cat": "Agrar",
-    "image": "silo",
-    "type": "Lagersilo",
-    "drive": "Ohne Antrieb",
-    "use": "Saatgut & Schüttgut",
-    "features": [
-      "Stabiler Tragrahmen",
-      "Konischer Behälter",
-      "Auslass an der Unterseite"
-    ],
-    "label": "Durchdacht lagern",
-    "price": "4.200 €"
-  },
-  {
-    "id": "strohmuehle",
-    "name": "Strohmühle",
-    "sub": "Zum Zerkleinern von Stroh.",
-    "cat": "Agrar",
-    "image": "straw",
-    "type": "Strohverarbeitung",
-    "drive": "Elektrisch",
-    "use": "Strohaufbereitung",
-    "features": [
-      "Einfülltrichter",
-      "Auswurfkanal",
-      "Fahrbares Gestell"
-    ],
-    "label": "Effizient aufbereiten",
-    "price": "1.890 €"
   }
 ]

@@ -4,11 +4,11 @@ const map={'.menu-toggle':node(),'#navigation':node(),'.header':node(),'.toast':
 let memory={};const context={console,Set,URLSearchParams,URL,Blob,setTimeout,clearTimeout,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},location:{search:'',href:'https://example.test/'},document:{querySelector:q=>map[q]||null,querySelectorAll:()=>[],addEventListener:noop},window:{addEventListener:noop,scrollY:0},matchMedia:()=>({matches:true}),requestAnimationFrame:noop};
 vm.createContext(context);vm.runInContext(fs.readFileSync(require('path').join(__dirname,'assets/app.js'),'utf8'),context);
 const run=s=>vm.runInContext(s,context);const arr=s=>Array.from(run(s));
-assert.equal(run("filterMachines(catalogIds,'Alle','',false,new Set()).length"),6);
+assert.equal(run("filterMachines(catalogIds,'Alle','',false,new Set()).length"),4);
 assert.deepEqual(arr("filterMachines(catalogIds,'Bau','',false,new Set())"),['radlader','kompaktbagger']);
 assert.deepEqual(arr("filterMachines(catalogIds,'Garten','Rasenmäher',false,new Set())"),['aufsitzmaeher']);
-assert.deepEqual(arr("filterMachines(catalogIds,'Agrar','silo',false,new Set())"),['silobehaelter']);
-assert.deepEqual(arr("filterMachines(catalogIds,'Alle','strohmuhle',false,new Set())"),['strohmuehle']);
+assert.deepEqual(arr("filterMachines(catalogIds,'Agrar','schlepper',false,new Set())"),['traktor']);
+assert.deepEqual(arr("filterMachines(catalogIds,'Alle','aufsitzmaher',false,new Set())"),['aufsitzmaeher']);
 assert.equal(run("filterMachines(catalogIds,'Alle','nichtvorhanden',false,new Set()).length"),0);
 assert.deepEqual(arr("filterMachines(catalogIds,'Alle','',true,new Set(['traktor','radlader']))"),['radlader','traktor']);
 assert.equal(run("filterMachines(catalogIds,'Garten','',true,new Set(['traktor'])).length"),0);
