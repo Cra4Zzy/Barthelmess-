@@ -34,3 +34,6 @@ Nur HTML und assets ausliefern. server/ankauf.py ist eine optionale WSGI-Anwendu
 
 ## Gestaltung
 Weiß, Anthrazit (#25282b), Hellgrau (#f0f0f0) und ein Orange (#f28a00). Alles in assets/style.css. assets/bereiche.js steuert den Bereichswechsel im Startbild per Klick oder Wischgeste.
+
+## Bewegung
+assets/bewegung.js lässt Überschriften zeilenweise einlaufen, deckt Bilder auf und blendet die Kopfzeile beim Scrollen aus und ein. assets/lenis.min.js (Lenis 1.3.32, MIT-Lizenz in assets/Lenis-MIT.txt) sorgt für weiches Scrollen mit dem Mausrad. Das Startbild wechselt alle sieben Sekunden und lässt sich anhalten. Seitenübergänge nutzen View Transitions; Browser ohne Unterstützung wechseln normal. Bei der Systemeinstellung „Bewegung reduzieren“ ist alles aus.
