@@ -43,7 +43,10 @@
     if (target.classList.contains('wartet')) { target.classList.remove('wartet'); lines(target); }
     else target.classList.remove('zu');
   }), {rootMargin: '0px 0px -9% 0px'});
-  const begin = () => [...headings, ...blocks].forEach(el => seen.observe(el));
+  const begin = () => {
+    if (headings.includes(main)) { main.classList.remove('wartet'); lines(main); }
+    [...headings.filter(el => el !== main), ...blocks].forEach(el => seen.observe(el));
+  };
   Promise.race([document.fonts.ready, new Promise(go => setTimeout(go, 900))]).then(begin);
 
   // Kopfzeile macht beim Herunterscrollen Platz und kommt beim Hochscrollen zurück.

@@ -39,13 +39,13 @@ def page(title,description,content,active=''):
 def write(route,text):
  p=D/route/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
 def trade():return f"""<section class="trade"><div class="wrap"><div><h2>Sie möchten eine Maschine verkaufen?</h2><p>Wir suchen Strohmühlen, Saug-Druckgebläse und Kipper von 8 bis 24 Tonnen. Rufen Sie an oder schicken Sie uns Daten und Fotos.</p></div>{btn('Maschine anbieten','/ankauf/')}</div></section>"""
-sectors=[('Agrar','Landmaschinen','foto-agrar','Agrartraktor'),('Bau','Baumaschinen','foto-bau','Radlader'),('Garten','Gartenmaschinen','foto-garten','Aufsitzmäher')]
+sectors=[('Agrar','Landmaschinen','tractor','Agrartraktor'),('Bau','Baumaschinen','foto-bau','Radlader'),('Garten','Gartenmaschinen','foto-garten','Aufsitzmäher')]
 home=f"""
 <section class="yard" aria-label="Maschinenbereiche">
  <div class="frames">{''.join(f'<img class="frame" src="/assets/{image}.webp" alt="Beispielbild: {name}" aria-hidden="{str(j!=0).lower()}" fetchpriority="{"low" if j else "high"}">' for j,(_,_,image,name) in enumerate(sectors))}
   <div class="yard-text"><div class="wrap"><h1>Strohmühlen, Gebläse und Landmaschinen</h1><p>Neu und gebraucht, direkt vom Händler in Feuchtwangen. Ihr Ansprechpartner ist Michael Barthelmeß.</p><p class="actions">{btn('Alle Angebote','/maschinen/')}{btn(TEL+' anrufen',TELLINK,True)}</p></div></div>
  </div>
- <div class="wrap sector-bar"><div class="selectors" role="group" aria-label="Bereich auswählen">{''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-sector="{key}" data-label="{label}">{label}</button>' for j,(key,label,_,_) in enumerate(sectors))}</div><div class="sector-side"><a class="sector-link" href="/maschinen/?kategorie=Agrar#katalog" aria-live="polite">Landmaschinen ansehen</a><button class="pause" type="button" aria-label="Bildwechsel anhalten" hidden></button></div></div>
+ <div class="wrap sector-bar"><a class="sector-link" href="/maschinen/?kategorie=Agrar#katalog" aria-live="polite">Landmaschinen ansehen</a><div class="selectors" role="group" aria-label="Bereich auswählen">{''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-sector="{key}" data-label="{label}">{label}</button>' for j,(key,label,_,_) in enumerate(sectors))}</div><button class="pause" type="button" aria-label="Bildwechsel anhalten" hidden></button></div>
 </section>
 <section class="wrap block"><div class="section-heading"><h2>Strohmühlen</h2><a href="/maschinen/#strohmuehlen">Alle {anzahl('Strohmühlen')} Angebote</a></div>{liste('Strohmühlen',6)}
 <div class="section-heading zweite"><h2>Gebläse</h2><a href="/maschinen/#geblaese">Alle {anzahl('Gebläse')} Angebote</a></div>{liste('Gebläse',4)}<p class="small">Stand {STAND}. Fotos und alle Angaben finden Sie im jeweiligen Inserat auf Kleinanzeigen.</p></section>
