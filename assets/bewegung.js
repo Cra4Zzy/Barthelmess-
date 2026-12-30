@@ -26,7 +26,7 @@
     el.querySelector('.zeile:last-of-type > span').addEventListener('animationend', finish);
     setTimeout(finish, 2600);
   }
-  const headings = [...document.querySelectorAll('main h1, main h2')].filter(el => !el.children.length && !el.closest('.form-panel,.dealer-panel,.legal,.empty,aside'));
+  const headings = [...document.querySelectorAll('main h1, main h2')].filter(el => !el.children.length && !el.closest('.form-panel,.dealer-panel,.dealer h2,.legal,.empty,aside'));
   const main = document.querySelector('main h1');
   if (main && !headings.includes(main)) main.classList.add('da');
   const blocks = [...document.querySelectorAll('.card-photo, .bild, .inserate, .ablauf, .trade')];

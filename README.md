@@ -8,7 +8,7 @@ Individuell gestalteter Website-Entwurf für Michael Barthelmeß, Reichenbach 7,
 - Suche, Kategorien, Sortierung und lokale Merkliste.
 - Anfrageformular mit Maschinenübernahme, Validierung, Zusammenfassung und Textdownload.
 - Ausschließlich echte Fotos (Nachweise in assets/Bildnachweise.txt), keine KI-Bilder. Schrift Archivo lokal eingebunden (Lizenz in assets/Archivo-OFL.txt).
-- Liste mit echten Kleinanzeigen-Inseraten (`inserate` und `STAND` in build.py). Preise und Verfügbarkeit vor jeder Veröffentlichung abgleichen.
+- Liste mit echten Kleinanzeigen-Inseraten in bestand.py (Zeile kopieren, anpassen, `python3 build.py`). Preise und Verfügbarkeit vor jeder Veröffentlichung abgleichen.
 - Responsive Gestaltung, mobile Navigation und Berücksichtigung reduzierter Bewegung.
 
 ## Direkt bereitstellen
@@ -29,7 +29,7 @@ Der Entwurf verwendet `noindex,nofollow` und eine sperrende robots.txt. Es sind 
 Der vorherige Repository-Stand wurde vor der Übernahme im Branch `backup/vor-barthelmess-2026-10-14` gesichert.
 
 ## Ankauf und Extras
-Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. In der Vorschau ist sie auf jeder Seite über die obere Leiste erreichbar. Vor dem Kundenstart die Vorschauleiste und den Extras-Link in build.py entfernen, neu bauen und das Verzeichnis extras vom öffentlichen Upload ausnehmen.
+Vorführung unter /ankauf/ mit lokaler Fotoauswahl. /extras/ ist eine separate Demonstration für den Inhaber. In der Vorschau ist sie auf jeder Seite nur noch direkt unter /extras/ erreichbar, nicht mehr verlinkt. Vor dem Kundenstart die Vorschauleiste und den Extras-Link in build.py entfernen, neu bauen und das Verzeichnis extras vom öffentlichen Upload ausnehmen.
 Nur HTML und assets ausliefern. server/ankauf.py ist eine optionale WSGI-Anwendung für POST /api/ankauf mit Pillow, HTTPS, Anfragelimit und 16 MB Request-Limit. SMTP_HOST, SMTP_USER, SMTP_PASSWORD und SMTP_FROM serverseitig setzen (SSL Port 465), Empfängeradresse bestätigen. Nach Einrichtung Datenschutzhinweise und Vorschautexte anpassen, data-send="enabled" am Formular in extensions.py setzen und neu bauen. Mailzustellung vor Veröffentlichung testen. Der Kontaktbereich bleibt eine lokale Anfragevorschau.
 
 ## Gestaltung

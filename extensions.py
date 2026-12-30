@@ -5,6 +5,8 @@ purchase = """
 <p>Sie verkaufen eine gebrauchte Maschine? Schicken Sie Michael Barthelmeß eine kurze Beschreibung mit Baujahr, Zustand, Standort und Preisvorstellung.</p>
 <h2>Das suchen wir</h2>
 <ul><li>Strohmühlen und Strohhexen</li><li>Körnergebläse und Saug-Druckgebläse</li><li>Kipper von 8 bis 24 Tonnen</li></ul>
+<h2>Lieber direkt?</h2>
+<p>Rufen Sie an: <a href="tel:+4915153919408">0151 53919408</a><br>Oder schicken Sie Fotos an <a href="mailto:barthelmess.maschinenhandel@gmx.de">barthelmess.maschinenhandel@gmx.de</a></p>
 <h2>Diese Fotos helfen</h2>
 <p>Gesamtansicht, Typenschild und eine Nahaufnahme von Zubehör oder Gebrauchsspuren.</p>
 </div>
