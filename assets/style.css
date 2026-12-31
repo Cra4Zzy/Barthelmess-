@@ -50,7 +50,7 @@ nav a:hover,nav a[aria-current]{background-size:100% 4px}
 .anruf{display:none;width:48px;height:48px;place-items:center;margin-left:auto}
 
 /* Startbild */
-.frames{--rand:max(24px,(100% - 1240px)/2);--feld:calc(var(--rand) + min(570px,44%));position:relative;height:clamp(500px,calc(100svh - 212px),820px);overflow:hidden;background:var(--grey)}
+.frames{--rand:max(24px,(100% - 1240px)/2);--feld:calc(var(--rand) + min(570px,44%));position:relative;height:clamp(540px,calc(100svh - 143px),860px);overflow:hidden;background:var(--grey)}
 .frame{position:absolute;inset:0 0 0 var(--feld);width:calc(100% - var(--feld));max-width:none;height:100%;object-fit:cover;z-index:1;clip-path:inset(0 0 0 100%);transform:scale(1.1);transition:clip-path 0s 1.4s,transform 0s 1.4s}
 .frame[aria-hidden=false]{z-index:2;clip-path:inset(0);transform:none;transition:clip-path 1.4s cubic-bezier(.65,0,.15,1),transform 8s cubic-bezier(.2,.6,.2,1)}
 .frame:nth-child(1){object-position:58% 50%}.frame:nth-child(2){object-position:74% 60%}.frame:nth-child(3){object-position:62% 55%}
@@ -63,21 +63,28 @@ nav a:hover,nav a[aria-current]{background-size:100% 4px}
 .yard-text .btn:hover{color:var(--dark)}
 .yard-text .btn.secondary{background-color:#fff;color:var(--dark);--fuell:var(--dark);--auf:#fff}
 .yard-text .btn.secondary:hover{color:#fff}
-.sector-bar{display:grid;grid-template-columns:min(570px,44vw) 1fr auto;align-items:center}
-.sector-link{justify-self:start}
-.selectors{display:flex}
-.selectors button{background:none;border:0;position:relative;padding:26px 0 25px;font-weight:600;font-size:19px;cursor:pointer;color:var(--muted);margin-right:34px}
-.selectors button:hover{color:var(--dark)}
-.selectors button:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--dark);transform:scaleX(0);transform-origin:100% 0;transition:transform .7s var(--weich)}
-.selectors button[aria-pressed=true]{color:var(--dark)}
-.selectors button[aria-pressed=true]:before{transform:none;transform-origin:0 0}
-.pause{width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
-.pause:hover{background:var(--grey)}
-.pause:before{content:"";width:12px;height:14px;background:linear-gradient(90deg,var(--dark) 4px,transparent 4px 8px,var(--dark) 8px)}
-.pause.aus:before{background:var(--dark);clip-path:polygon(0 0,100% 50%,0 100%)}
-.sector-link{font-weight:600;white-space:nowrap}
+/* Reiter wachsen aus der orangen Fläche ins Foto */
+.regler{position:absolute;left:var(--feld);bottom:44px;z-index:4;display:flex;flex-direction:column;align-items:flex-start}
+.reiter{position:relative;display:flex;align-items:center;isolation:isolate;background:var(--dark);color:#fff;transition:color .25s .1s}
+.reiter:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:0 100%;transition:transform .7s var(--weich)}
+.reiter.aktiv{color:var(--dark)}
+.reiter.aktiv:after{transform:none}
+.reiter button{-webkit-tap-highlight-color:transparent;background:none;border:0;color:inherit;font-weight:600;font-size:18px;line-height:1.2;min-height:58px;padding:0 24px;cursor:pointer;white-space:nowrap;text-align:left;transition:padding .6s var(--weich)}
+@media(min-width:641px){.reiter button{min-width:200px}.reiter.aktiv button{min-width:0;padding-right:10px}}
+@media(min-width:641px) and (max-width:980px){.regler,.pause{bottom:28px}.reiter button{min-height:48px;min-width:172px;font-size:16px;padding:0 18px}.pause{height:48px}}
+.reiter:not(.aktiv) button:hover{padding-left:34px}
+.reiter.aktiv button{font-weight:700;cursor:default}
+.kurz{display:none}
+.sector-link{line-height:1.2;overflow:hidden;white-space:nowrap;font-weight:600;max-width:0;opacity:0;visibility:hidden;text-decoration:none;transition:max-width .8s var(--weich),opacity .3s,visibility .8s}
+.aktiv .sector-link{max-width:9em;opacity:1;visibility:visible;padding:14px 24px 14px 0;transition:max-width .8s var(--weich),opacity .5s .25s,visibility 0s}
+.reiter:before{content:"";position:absolute;inset:auto 24px 11px;height:3px;background:var(--dark);transform:scaleX(0);transform-origin:0 0;opacity:0}
+.reiter.aktiv:before{transform:none;opacity:1;transition:transform .8s .15s var(--weich)}
+.pause{position:absolute;right:0;bottom:44px;z-index:4;width:52px;height:58px;border:0;background:var(--dark);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.pause[hidden]{display:none}
+.pause:hover{background:#000}
+.pause:before{content:"";width:12px;height:14px;background:linear-gradient(90deg,#fff 4px,transparent 4px 8px,#fff 8px)}
+.pause.aus:before{background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
 section,#review-panel{scroll-margin-top:-30px}
-.yard{border-bottom:1px solid var(--line)}
 
 /* Maschinen */
 .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:28px}
@@ -246,18 +253,17 @@ footer h2{font-size:18px;color:#fff;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;border-bottom:4px solid var(--orange);padding:13px 20px;visibility:hidden;opacity:0;translate:0 16px;transition:opacity .4s,translate .5s var(--weich),visibility .4s;width:max-content;max-width:90vw;z-index:40}
 .toast.visible{visibility:visible;opacity:1;translate:none}
 
-@media(max-width:1120px){.sector-bar{grid-template-columns:1fr auto auto;column-gap:22px}.sector-bar .selectors{order:-1}.service-nav .ort{display:none}}
+@media(max-width:1120px){.service-nav .ort{display:none}}
 @media(max-width:980px){
  .frames{height:clamp(460px,62vw,620px)}
  .header .wrap{gap:4px}.anruf{display:grid}.anruf,.menu-toggle{flex:none}
- .selectors{gap:26px}.selectors button{margin-right:0;font-size:17px}
  .header .wrap{min-height:78px}
  .brand{font-size:22px;gap:11px}.brand small{font-size:15px;margin-top:3px}.bm-emblem{width:52px;height:52px}
  .menu-toggle{display:block}.menu-toggle span{transition:transform .45s var(--weich),opacity .2s}
  .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}.service-nav{display:none}
- .header-right{position:absolute;top:100%;left:0;right:0;align-items:stretch}
+ .header-right{position:absolute;top:100%;left:0;right:0;pointer-events:none;align-items:stretch}
  nav{visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .55s var(--weich),visibility .55s;background:#fff;flex-direction:column;gap:0;margin:0;padding:0 24px 16px;border-bottom:1px solid var(--line)}
- nav.open{visibility:visible;clip-path:inset(0)}
+ nav.open{visibility:visible;pointer-events:auto;clip-path:inset(0)}
  nav a{padding:16px 0;font-size:21px;border-bottom:1px solid var(--line)}
  .machine-grid{grid-template-columns:1fr 1fr}
  .ablauf,.footer-grid{grid-template-columns:1fr 1fr}
@@ -273,14 +279,17 @@ footer h2{font-size:18px;color:#fff;margin-bottom:12px}
  .block{padding-block:64px}.grey>.faq{padding-top:48px}
  .demo-strip{font-size:13px}
  .frames{height:auto;display:flex;flex-direction:column}
- .frame{height:78vw;inset:0 0 auto;width:100%}
- .yard-text{position:relative;inset:auto;width:auto;margin-top:78vw;padding:30px 18px 34px}
+ .frame{height:88vw;inset:0 0 auto;width:100%}
+ .yard-text{position:relative;inset:auto;width:auto;margin-top:88vw;padding:30px 18px 34px}
  .yard h1{font-size:11.6vw;margin-bottom:16px}.yard-text .actions{margin-top:24px}.yard-text p{font-size:17px}
- .sector-bar{grid-template-columns:1fr auto;padding-bottom:18px}.selectors{grid-column:1/-1;order:-1}
- .selectors{justify-content:space-between}
- .selectors button{margin-right:0;font-size:14.5px;letter-spacing:-.01em;padding:19px 0 16px}
+ .regler{flex-direction:row;left:0;bottom:auto;top:calc(88vw - 54px)}
+ .reiter button{min-height:54px;padding:0 16px;font-size:16px}.reiter:not(.aktiv) button:hover{padding-left:16px}
+ .aktiv .sector-link{padding:12px 16px 12px 0;font-size:16px}
+ .reiter.aktiv button{padding-right:8px}
+ .lang{display:none}.kurz{display:inline}
+ .reiter:before{inset:auto 16px 9px}.reiter:after{transform:scaleY(0)}
+ .pause{bottom:auto;top:calc(88vw - 54px);height:54px;width:48px}
 
- .selectors{gap:10px}
  .yard-text .actions .btn{padding-inline:17px;font-size:16px}
  .yard-text .actions{gap:10px}
  .machine-grid,.machine-grid.zwei{grid-template-columns:1fr;gap:44px}
@@ -302,7 +311,7 @@ footer h2{font-size:18px;color:#fff;margin-bottom:12px}
 }
 @media(max-width:360px){
  .brand{font-size:18px;gap:8px}.brand small{font-size:13px}.bm-emblem{width:44px;height:44px}.anruf{width:42px}
- .selectors button{font-size:12.5px}.demo-strip{font-size:12px}
+ .reiter button,.aktiv .sector-link{font-size:14px}.reiter button{padding:0 11px}.pause{width:42px}.demo-strip{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -320,11 +329,13 @@ footer h2{font-size:18px;color:#fff;margin-bottom:12px}
 .motion .wartet{opacity:0}
 .zeile{display:block;white-space:nowrap;clip-path:inset(-.12em -.2em -.16em)}
 .zeile>span{display:block;width:fit-content;animation:hoch 1.25s var(--weich) both}
+@keyframes reiter{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.motion .regler{animation:reiter .9s .95s var(--weich) both}
 @media(min-width:641px){.motion .yard-text{animation:auf 1.2s cubic-bezier(.65,0,.15,1) both}}
 .motion .yard-text p{animation:weich 1.3s .45s var(--weich) both}
 .motion .yard-text .actions{animation-delay:.6s}
-.motion .laeuft .selectors button[aria-pressed=true]:before{animation:lauf 7s linear both}
-.motion .laeuft.steht .selectors button:before{animation-play-state:paused!important}
+.motion .laeuft .reiter.aktiv:before{animation:lauf 7s linear both}
+.motion .laeuft.steht .reiter:before{animation-play-state:paused!important}
 .motion .feld>img{animation:ruhe 2.6s var(--weich) both}
 @media(min-width:641px){.motion .feld-text{animation:auf 1.2s cubic-bezier(.65,0,.15,1) both}.motion .rechts .feld-text,.motion .feld-text.dunkel:last-child:not(:first-child){animation-name:auf-links}}
 .motion .feld-text p,.motion .feld-text address,.motion .feld-text table{animation:weich 1.3s .45s var(--weich) both}

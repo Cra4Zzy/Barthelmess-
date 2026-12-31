@@ -4,7 +4,6 @@
   if (!yard) return;
   const pictures = [...yard.querySelectorAll('.frame')];
   const buttons = [...yard.querySelectorAll('[data-sector]')];
-  const link = yard.querySelector('.sector-link');
   const pause = yard.querySelector('.pause');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
@@ -13,19 +12,14 @@
     active = index;
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
+      button.parentElement.classList.toggle('aktiv', i === index);
       pictures[i].setAttribute('aria-hidden', String(i !== index));
     });
-    const { sector, label } = buttons[index].dataset;
-    const url = new URL(link.href);
-    url.searchParams.set('kategorie', sector);
-    link.href = url.href;
-    link.textContent = label + ' ansehen';
   }
   function run(on) {
     yard.classList.toggle('laeuft', on);
     pause.setAttribute('aria-label', on ? 'Bildwechsel anhalten' : 'Bildwechsel starten');
     pause.classList.toggle('aus', !on);
-    link.setAttribute('aria-live', on ? 'off' : 'polite');
   }
   const step = by => show((active + by + buttons.length) % buttons.length);
   buttons.forEach((button, i) => button.addEventListener('click', () => { run(false); show(i); }));
