@@ -44,8 +44,9 @@
     else target.classList.remove('zu');
   }), {rootMargin: '0px 0px -9% 0px'});
   const begin = () => {
-    if (headings.includes(main)) { main.classList.remove('wartet'); lines(main); }
-    [...headings.filter(el => el !== main), ...blocks].forEach(el => seen.observe(el));
+    const first = headings.filter(el => el === main || el.closest('.feld'));
+    first.forEach(el => { el.classList.remove('wartet'); lines(el); });
+    [...headings.filter(el => !first.includes(el)), ...blocks].forEach(el => seen.observe(el));
   };
   Promise.race([document.fonts.ready, new Promise(go => setTimeout(go, 900))]).then(begin);
 
