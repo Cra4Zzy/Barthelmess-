@@ -165,7 +165,7 @@ details p{max-width:42em;margin:0 0 22px}
 .orange a:not(.btn){text-decoration-color:var(--dark)}
 .dunkel .btn{--fuell:#fff}.dunkel .btn:hover{color:var(--dark)}
 .dunkel .btn.secondary{background-color:#fff;color:var(--dark);--fuell:var(--orange)}
-.bild-foto-bau>img{object-position:78% 62%}
+.bild-tractor>img{object-position:62% 45%}
 .bild-foto-agrar>img{object-position:82% 70%;scale:1.5;transform-origin:72% 66%}
 .bild-ankauf>img{object-position:12% 40%}
 .doppel .feld-text{width:50%}

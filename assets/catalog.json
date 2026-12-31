@@ -1,39 +1,5 @@
 [
   {
-    "id": "radlader",
-    "name": "Radlader",
-    "sub": "Für Erdarbeiten und den Materialumschlag.",
-    "cat": "Bau",
-    "image": "foto-bau",
-    "type": "Radlader",
-    "drive": "Diesel / Allrad",
-    "use": "Erdbewegung & Materialumschlag",
-    "features": [
-      "Großvolumige Ladeschaufel",
-      "Geschlossene Fahrerkabine",
-      "Robustes Fahrwerk"
-    ],
-    "label": "Kraftvoll anpacken",
-    "price": "Preis auf Anfrage"
-  },
-  {
-    "id": "kompaktbagger",
-    "name": "Kompaktbagger",
-    "sub": "Für Erdarbeiten auf engem Raum.",
-    "cat": "Bau",
-    "image": "excavator",
-    "type": "Kettenbagger",
-    "drive": "Diesel / Kette",
-    "use": "Erdarbeiten & Landschaftsbau",
-    "features": [
-      "Kompakte Bauweise",
-      "Kettenlaufwerk",
-      "Vielseitiger Grabarm"
-    ],
-    "label": "Präzise arbeiten",
-    "price": "Preis auf Anfrage"
-  },
-  {
     "id": "traktor",
     "name": "Agrartraktor",
     "sub": "Für Feldarbeit und Transport.",
