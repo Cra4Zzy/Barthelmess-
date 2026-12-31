@@ -1,4 +1,4 @@
-/* Startbild: Wechsel zwischen Bau, Land und Garten. Läuft von selbst weiter, bis jemand auswählt oder anhält. */
+/* Startbild: Wechsel zwischen Strohmühlen, Gebläse, Hof und Stall. Läuft von selbst weiter, bis jemand auswählt oder anhält. */
 (() => {
   const yard = document.querySelector('.yard');
   if (!yard) return;

@@ -53,7 +53,9 @@ nav a:hover,nav a[aria-current]{background-size:100% 4px}
 .frames{--rand:max(24px,(100% - 1240px)/2);--feld:calc(var(--rand) + min(570px,44%));position:relative;height:clamp(540px,calc(100svh - 143px),860px);overflow:hidden;background:var(--grey)}
 .frame{position:absolute;inset:0 0 0 var(--feld);width:calc(100% - var(--feld));max-width:none;height:100%;object-fit:cover;z-index:1;clip-path:inset(0 0 0 100%);transform:scale(1.1);transition:clip-path 0s 1.4s,transform 0s 1.4s}
 .frame[aria-hidden=false]{z-index:2;clip-path:inset(0);transform:none;transition:clip-path 1.4s cubic-bezier(.65,0,.15,1),transform 8s cubic-bezier(.2,.6,.2,1)}
-.frame:nth-child(1){object-position:58% 50%}.frame:nth-child(2){object-position:74% 60%}.frame:nth-child(3){object-position:62% 55%}
+.frame:nth-child(1){object-position:50% 88%}
+.frame:nth-child(2){object-fit:contain;object-position:70% 50%;padding:2% 5% 2% 12%;background:#e9eaea}
+.frame:nth-child(3){object-position:58% 50%}
 .yard-text{position:absolute;inset:0 auto 0 0;width:var(--feld);z-index:3;background:var(--orange);padding:0 24px 0 var(--rand);display:flex;align-items:center}
 .yard-text .wrap{width:100%;margin:0}
 .yard h1{font-size:clamp(38px,5vw,74px);line-height:1;letter-spacing:-.03em;margin-bottom:24px;text-wrap:wrap}
@@ -280,6 +282,7 @@ footer h2{font-size:18px;color:#fff;margin-bottom:12px}
  .demo-strip{font-size:13px}
  .frames{height:auto;display:flex;flex-direction:column}
  .frame{height:88vw;inset:0 0 auto;width:100%}
+ .frame:nth-child(2){padding:12px 5% 58px;object-position:50% 50%}
  .yard-text{position:relative;inset:auto;width:auto;margin-top:88vw;padding:30px 18px 34px}
  .yard h1{font-size:11.6vw;margin-bottom:16px}.yard-text .actions{margin-top:24px}.yard-text p{font-size:17px}
  .regler{flex-direction:row;left:0;bottom:auto;top:calc(88vw - 54px)}
